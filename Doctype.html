@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Home Section */
+        .home {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #1e40af);
+            color: white;
+            padding: 50px 20px;
+        }
+
+        .home h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .home h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .home p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #111827;
+            padding: 14px 30px;
+            margin-top: 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* Common Section */
+        section {
+            padding: 70px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 40px;
+            color: #1e40af;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 18px;
+            line-height: 1.9;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: #eef2ff;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-box {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #0001;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-8px);
+            background: #1e40af;
+            color: white;
+        }
+
+        /* Education Section */
+        .education {
+            background: white;
+        }
+
+        .edu-box {
+            background: #f1f5f9;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+        }
+
+        .edu-box h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: #eef2ff;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .project-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #0001;
+            transition: 0.3s;
+        }
+
+        .project-box:hover {
+            transform: scale(1.04);
+        }
+
+        .project-box h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+
+        .project-box p {
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .contact button {
+            padding: 15px 35px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .contact button:hover {
+            background: #38bdf8;
+            color: black;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .home h1 {
+                font-size: 35px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">MyPortfolio</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section class="home" id="home">
+        <div>
+            <h2>Hello, Welcome to My Website!</h2>
+            <h1>I'm a Computer Science Student</h1>
+            <p>
+                I am passionate about technology, programming,
+                web development and learning new skills.
+            </p>
+            <a href="#about" class="btn">Explore More</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+
+        <p>
+            Hello! I am a college student interested in
+            Information Technology and software development.
+            I enjoy creating websites, learning programming
+            languages and solving technical problems.
+            My goal is to become a skilled software developer
+            and build useful applications.
+        </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skill-container">
+            <div class="skill-box">HTML</div>
+            <div class="skill-box">CSS</div>
+            <div class="skill-box">JavaScript</div>
+            <div class="skill-box">Java</div>
+            <div class="skill-box">Python</div>
+            <div class="skill-box">C Programming</div>
+            <div class="skill-box">C++</div>
+            <div class="skill-box">SQL</div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section class="education" id="education">
+        <h2 class="section-title">Education</h2>
+
+        <div class="edu-box">
+            <h3>Bachelor of Technology - Information Technology</h3>
+            <p>Nandha College of Technology</p>
+            <p>Second Year</p>
+        </div>
+
+        <div class="edu-box">
+            <h3>Higher Secondary Education</h3>
+            <p>Completed School Education</p>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-box">
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A personal website created using HTML and CSS
+                    to display my profile, skills and projects.
+                </p>
+            </div>
+
+            <div class="project-box">
+                <h3>Student Management System</h3>
+                <p>
+                    A simple student management project
+                    to organize student information and records.
+                </p>
+            </div>
+
+            <div class="project-box">
+                <h3>Calculator</h3>
+                <p>
+                    A basic calculator application that
+                    performs addition, subtraction,
+                    multiplication and division.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Me</h2>
+
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="name"
+                   placeholder="Enter Your Name" required>
+
+            <input type="email" id="email"
+                   placeholder="Enter Your Email" required>
+
+            <input type="text" id="subject"
+                   placeholder="Enter Subject" required>
+
+            <textarea id="message" rows="6"
+                      placeholder="Write Your Message"
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 My Personal Portfolio. All Rights Reserved.</p>
+        <p>Designed using HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function sendMessage(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            alert(
+                "Thank you " + name +
+                "! Your form has been submitted.\n" +
+                "Email: " + email
+            );
+
+            document.querySelector("form").reset();
+        }
+    </script>
+
+</body>
+</html>
